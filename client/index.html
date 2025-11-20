@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chat Widget Integration</title>
+</head>
+
+<body>
+  <h2>Your Website Content</h2>
+  <p>This is the customer's webpage. The chat widget will appear at the bottom right.</p>
+
+  <!-- Start Chat Widget Snippet -->
+  <script>
+    (function() {
+
+      // ---- Replace these values dynamically OR let the customer fill them ----
+      const APP_ID = "CUSTOMER_APP_ID";
+      const APP_SECRET = "CUSTOMER_APP_SECRET";
+      const USER_EMAIL = "USER_EMAIL";
+
+      // ---- Initialize session with your backend ----
+      fetch("http://localhost:3000/session/init", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          appId: 'customer-app-123',
+          appSecret: 'secret-xyz',
+          userEmail: 'john@example.com'
+        })
+      })
+      .then(r => r.json())
+      .then(data => {
+        if (!data.widgetUrl) {
+          console.error("Chat Widget: No widgetUrl provided by backend.");
+          return;
+        }
+
+        // ---- Dynamically load widget.js with sessionId ----
+        const s = document.createElement("script");
+        s.src = data.widgetUrl; 
+        s.async = true;
+        document.head.appendChild(s);
+      })
+      .catch(err => {
+        console.error("Chat Widget Initialization Error:", err);
+      });
+
+    })();
+  </script>
+  <!-- End Chat Widget Snippet -->
+
+</body>
+</html>
